@@ -58,13 +58,13 @@ jobs:
           echo "checksum=$(cat ./${{ steps.metadata.outputs.archive-checksum }} | cut -d' ' -f1)" >> $GITHUB_OUTPUT
 
       - name: Set up S3cmd cli tool
-        uses: s3-actions/s3cmd@v1.2.0
+        uses: s3-actions/s3cmd@v3.0.0
         with:
-          provider: digitalocean
-          access_key: ${{ secrets.SPACES_S3_ACCESS_KEY }}
-          secret_key: ${{ secrets.SPACES_S3_SECRET_KEY }}
-          region: nyc3
+          provider: cloudflare
+          account_id: 9cf84e292528ca3f708f8e3d73993b8e
+          access_key: ${{ secrets.R2_ACCESS_KEY_ID }}
+          secret_key: ${{ secrets.R2_SECRET_ACCESS_KEY }}
 
-      - name: Upload to Spaces
+      - name: Upload to R2
         run: |
-          s3cmd put ${{ steps.metadata.outputs.archive }} --mime-type 'application/zip' --acl-public ${{ secrets.PLUGINS_PATH }}/dev/${{ steps.metadata.outputs.plugin-id }}.zip
+          s3cmd put ${{ steps.metadata.outputs.archive }} --mime-type 'application/zip' ${{ secrets.PLUGINS_PATH }}/dev/${{ steps.metadata.outputs.plugin-id }}.zip
